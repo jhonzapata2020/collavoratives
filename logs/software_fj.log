@@ -1,0 +1,805 @@
+2026-04-16 14:43:49,423 | INFO | software_fj | Cliente registrado: Cliente[CLI-001] Ana Torres | correo=ana@correo.com | telefono=3001234567
+2026-04-16 14:43:49,424 | INFO | software_fj | Cliente registrado: Cliente[CLI-002] Luis Perez | correo=luis@correo.com | telefono=6012345678
+2026-04-16 14:43:49,424 | ERROR | software_fj | Registro cliente invalido | SoftwareFJError: No fue posible construir el cliente CLI-003.
+Traceback (most recent call last):
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 32, in registrar_cliente_seguro
+    cliente = Cliente(identificador, nombre, correo, telefono)
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\entities.py", line 32, in __init__
+    self.nombre = nombre
+    ^^^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\entities.py", line 43, in nombre
+    raise ClienteError("El nombre del cliente debe tener al menos 3 caracteres.")
+software_fj.exceptions.ClienteError: El nombre del cliente debe tener al menos 3 caracteres.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 64, in <lambda>
+    ("Registro cliente invalido", lambda: registrar_cliente_seguro("CLI-003", "Li", "correoinvalido", "123")),
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 34, in registrar_cliente_seguro
+    raise SoftwareFJError(
+        f"No fue posible construir el cliente {identificador}."
+    ) from error
+software_fj.exceptions.SoftwareFJError: No fue posible construir el cliente CLI-003.
+2026-04-16 14:43:49,429 | ERROR | software_fj | Registro cliente duplicado | ClienteError: Ya existe un cliente con identificador CLI-001.
+Traceback (most recent call last):
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 65, in <lambda>
+    ("Registro cliente duplicado", lambda: registrar_cliente_seguro("CLI-001", "Ana Repetida", "ana2@correo.com", "3009999999")),
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 38, in registrar_cliente_seguro
+    SISTEMA.registrar_cliente(cliente)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\manager.py", line 34, in registrar_cliente
+    raise ClienteError(
+        f"Ya existe un cliente con identificador {cliente.identificador}."
+    )
+software_fj.exceptions.ClienteError: Ya existe un cliente con identificador CLI-001.
+2026-04-16 14:43:49,431 | INFO | software_fj | Servicio registrado: Servicio[SAL-01] Sala Ejecutiva | base=120000.00 | disponible | capacidad=12
+2026-04-16 14:43:49,431 | INFO | software_fj | Servicio registrado: Servicio[EQP-01] Proyector 4K | base=80000.00 | disponible | deposito=50000.00
+2026-04-16 14:43:49,431 | INFO | software_fj | Servicio registrado: Servicio[ASE-01] Asesoria en Arquitectura | base=150000.00 | disponible | nivel=senior
+2026-04-16 14:43:49,431 | ERROR | software_fj | Registro servicio invalido | ServicioError: El nombre del servicio debe ser descriptivo.
+Traceback (most recent call last):
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 69, in <lambda>
+    ("Registro servicio invalido", lambda: registrar_servicio_seguro(AsesoriaEspecializada("ASE-02", "IA", -10, "guru"))),
+                                                                     ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\services.py", line 134, in __init__
+    super().__init__(identificador, nombre, tarifa_base, disponible)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\services.py", line 18, in __init__
+    raise ServicioError("El nombre del servicio debe ser descriptivo.")
+software_fj.exceptions.ServicioError: El nombre del servicio debe ser descriptivo.
+2026-04-16 14:43:49,434 | INFO | software_fj | Reserva creada: Reserva[RES-001] cliente=Ana Torres servicio=Sala Ejecutiva duracion=4 estado=pendiente costo=0.00
+2026-04-16 14:43:49,434 | INFO | software_fj | Reserva procesada: Reserva[RES-001] cliente=Ana Torres servicio=Sala Ejecutiva duracion=4 estado=procesada costo=480000.00
+2026-04-16 14:43:49,434 | ERROR | software_fj | Crear reserva con cliente inexistente | ClienteError: No existe el cliente CLI-999.
+Traceback (most recent call last):
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\manager.py", line 58, in buscar_cliente
+    return next(cliente for cliente in self._clientes if cliente.identificador == cliente_id)
+StopIteration
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 73, in <lambda>
+    ("Crear reserva con cliente inexistente", lambda: SISTEMA.crear_reserva("RES-002", "CLI-999", "EQP-01", 2).descripcion()),
+                                                      ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\manager.py", line 49, in crear_reserva
+    cliente = self.buscar_cliente(cliente_id)
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\manager.py", line 60, in buscar_cliente
+    raise ClienteError(f"No existe el cliente {cliente_id}.") from error
+software_fj.exceptions.ClienteError: No existe el cliente CLI-999.
+2026-04-16 14:43:49,441 | ERROR | software_fj | Crear reserva con duracion invalida | ValidationError: La duracion de la reserva debe ser positiva.
+Traceback (most recent call last):
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 74, in <lambda>
+    ("Crear reserva con duracion invalida", lambda: SISTEMA.crear_reserva("RES-003", "CLI-002", "ASE-01", -1).descripcion()),
+                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\manager.py", line 51, in crear_reserva
+    reserva = Reserva(codigo=codigo, cliente=cliente, servicio=servicio, duracion=duracion)
+  File "<string>", line 8, in __init__
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\reservation.py", line 30, in __post_init__
+    raise ValidationError("La duracion de la reserva debe ser positiva.")
+software_fj.exceptions.ValidationError: La duracion de la reserva debe ser positiva.
+2026-04-16 14:43:49,443 | INFO | software_fj | Reserva creada: Reserva[RES-004] cliente=Luis Perez servicio=Proyector 4K duracion=3 estado=pendiente costo=0.00
+2026-04-16 14:43:49,443 | ERROR | software_fj | Cancelar reserva procesada | OperacionNoPermitidaError: No se puede cancelar una reserva ya procesada.
+Traceback (most recent call last):
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 76, in <lambda>
+    ("Cancelar reserva procesada", lambda: SISTEMA.cancelar_reserva("RES-001", "El cliente cambio de opinion")),
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\manager.py", line 76, in cancelar_reserva
+    reserva.cancelar(motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\reservation.py", line 43, in cancelar
+    raise OperacionNoPermitidaError(
+        "No se puede cancelar una reserva ya procesada."
+    )
+software_fj.exceptions.OperacionNoPermitidaError: No se puede cancelar una reserva ya procesada.
+2026-04-16 14:43:49,445 | INFO | software_fj | Reserva creada: Reserva[RES-005] cliente=Luis Perez servicio=Asesoria en Arquitectura duracion=2 estado=pendiente costo=0.00
+2026-04-16 14:43:49,445 | INFO | software_fj | Reserva cancelada: Reserva[RES-005] cliente=Luis Perez servicio=Asesoria en Arquitectura duracion=2 estado=cancelada costo=0.00 | motivo=Cambio de agenda del cliente
+2026-04-16 14:43:49,445 | INFO | software_fj | Simulacion finalizada. Clientes=2 | Servicios=3 | Reservas=3
+2026-04-16 14:44:02,891 | INFO | software_fj | Cliente registrado: Cliente[CLI-001] Ana Torres | correo=ana@correo.com | telefono=3001234567
+2026-04-16 14:44:02,891 | INFO | software_fj | Cliente registrado: Cliente[CLI-002] Luis Perez | correo=luis@correo.com | telefono=6012345678
+2026-04-16 14:44:02,891 | ERROR | software_fj | Registro cliente invalido | SoftwareFJError: No fue posible construir el cliente CLI-003.
+Traceback (most recent call last):
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 32, in registrar_cliente_seguro
+    cliente = Cliente(identificador, nombre, correo, telefono)
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\entities.py", line 32, in __init__
+    self.nombre = nombre
+    ^^^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\entities.py", line 43, in nombre
+    raise ClienteError("El nombre del cliente debe tener al menos 3 caracteres.")
+software_fj.exceptions.ClienteError: El nombre del cliente debe tener al menos 3 caracteres.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 64, in <lambda>
+    ("Registro cliente invalido", lambda: registrar_cliente_seguro("CLI-003", "Li", "correoinvalido", "123")),
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 34, in registrar_cliente_seguro
+    raise SoftwareFJError(
+        f"No fue posible construir el cliente {identificador}."
+    ) from error
+software_fj.exceptions.SoftwareFJError: No fue posible construir el cliente CLI-003.
+2026-04-16 14:44:02,894 | ERROR | software_fj | Registro cliente duplicado | ClienteError: Ya existe un cliente con identificador CLI-001.
+Traceback (most recent call last):
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 65, in <lambda>
+    ("Registro cliente duplicado", lambda: registrar_cliente_seguro("CLI-001", "Ana Repetida", "ana2@correo.com", "3009999999")),
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 38, in registrar_cliente_seguro
+    SISTEMA.registrar_cliente(cliente)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\manager.py", line 34, in registrar_cliente
+    raise ClienteError(
+        f"Ya existe un cliente con identificador {cliente.identificador}."
+    )
+software_fj.exceptions.ClienteError: Ya existe un cliente con identificador CLI-001.
+2026-04-16 14:44:02,895 | INFO | software_fj | Servicio registrado: Servicio[SAL-01] Sala Ejecutiva | base=120000.00 | disponible | capacidad=12
+2026-04-16 14:44:02,895 | INFO | software_fj | Servicio registrado: Servicio[EQP-01] Proyector 4K | base=80000.00 | disponible | deposito=50000.00
+2026-04-16 14:44:02,895 | INFO | software_fj | Servicio registrado: Servicio[ASE-01] Asesoria en Arquitectura | base=150000.00 | disponible | nivel=senior
+2026-04-16 14:44:02,895 | ERROR | software_fj | Registro servicio invalido | ServicioError: El nombre del servicio debe ser descriptivo.
+Traceback (most recent call last):
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 69, in <lambda>
+    ("Registro servicio invalido", lambda: registrar_servicio_seguro(AsesoriaEspecializada("ASE-02", "IA", -10, "guru"))),
+                                                                     ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\services.py", line 134, in __init__
+    super().__init__(identificador, nombre, tarifa_base, disponible)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\services.py", line 18, in __init__
+    raise ServicioError("El nombre del servicio debe ser descriptivo.")
+software_fj.exceptions.ServicioError: El nombre del servicio debe ser descriptivo.
+2026-04-16 14:44:02,902 | INFO | software_fj | Reserva creada: Reserva[RES-001] cliente=Ana Torres servicio=Sala Ejecutiva duracion=4 estado=pendiente costo=0.00
+2026-04-16 14:44:02,902 | INFO | software_fj | Reserva procesada: Reserva[RES-001] cliente=Ana Torres servicio=Sala Ejecutiva duracion=4 estado=procesada costo=480000.00
+2026-04-16 14:44:02,902 | ERROR | software_fj | Crear reserva con cliente inexistente | ClienteError: No existe el cliente CLI-999.
+Traceback (most recent call last):
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\manager.py", line 58, in buscar_cliente
+    return next(cliente for cliente in self._clientes if cliente.identificador == cliente_id)
+StopIteration
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 73, in <lambda>
+    ("Crear reserva con cliente inexistente", lambda: SISTEMA.crear_reserva("RES-002", "CLI-999", "EQP-01", 2).descripcion()),
+                                                      ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\manager.py", line 49, in crear_reserva
+    cliente = self.buscar_cliente(cliente_id)
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\manager.py", line 60, in buscar_cliente
+    raise ClienteError(f"No existe el cliente {cliente_id}.") from error
+software_fj.exceptions.ClienteError: No existe el cliente CLI-999.
+2026-04-16 14:44:02,903 | ERROR | software_fj | Crear reserva con duracion invalida | ValidationError: La duracion de la reserva debe ser positiva.
+Traceback (most recent call last):
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 74, in <lambda>
+    ("Crear reserva con duracion invalida", lambda: SISTEMA.crear_reserva("RES-003", "CLI-002", "ASE-01", -1).descripcion()),
+                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\manager.py", line 51, in crear_reserva
+    reserva = Reserva(codigo=codigo, cliente=cliente, servicio=servicio, duracion=duracion)
+  File "<string>", line 8, in __init__
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\reservation.py", line 30, in __post_init__
+    raise ValidationError("La duracion de la reserva debe ser positiva.")
+software_fj.exceptions.ValidationError: La duracion de la reserva debe ser positiva.
+2026-04-16 14:44:02,905 | INFO | software_fj | Reserva creada: Reserva[RES-004] cliente=Luis Perez servicio=Proyector 4K duracion=3 estado=pendiente costo=0.00
+2026-04-16 14:44:02,905 | ERROR | software_fj | Crear reserva para servicio no disponible | ReservaError: No fue posible procesar la reserva RES-004.
+Traceback (most recent call last):
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\reservation.py", line 58, in procesar
+    self.costo_total = self.servicio.calcular_costo(self.duracion)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\services.py", line 122, in calcular_costo
+    self.validar_disponibilidad()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\services.py", line 42, in validar_disponibilidad
+    raise ServicioNoDisponibleError(
+        f"El servicio '{self.nombre}' no esta disponible actualmente."
+    )
+software_fj.exceptions.ServicioNoDisponibleError: El servicio 'Proyector 4K' no esta disponible actualmente.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 93, in crear_reserva_servicio_no_disponible
+    SISTEMA.procesar_reserva("RES-004")
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\manager.py", line 70, in procesar_reserva
+    total = reserva.procesar()
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\reservation.py", line 60, in procesar
+    raise ReservaError(
+        f"No fue posible procesar la reserva {self.codigo}."
+    ) from error
+software_fj.exceptions.ReservaError: No fue posible procesar la reserva RES-004.
+2026-04-16 14:44:02,907 | ERROR | software_fj | Cancelar reserva procesada | OperacionNoPermitidaError: No se puede cancelar una reserva ya procesada.
+Traceback (most recent call last):
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\main.py", line 76, in <lambda>
+    ("Cancelar reserva procesada", lambda: SISTEMA.cancelar_reserva("RES-001", "El cliente cambio de opinion")),
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\manager.py", line 76, in cancelar_reserva
+    reserva.cancelar(motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\JhonZapata\Desktop\work\hackathon-platform-frontend\fase4_software_fj\software_fj\reservation.py", line 43, in cancelar
+    raise OperacionNoPermitidaError(
+        "No se puede cancelar una reserva ya procesada."
+    )
+software_fj.exceptions.OperacionNoPermitidaError: No se puede cancelar una reserva ya procesada.
+2026-04-16 14:44:02,908 | INFO | software_fj | Reserva creada: Reserva[RES-005] cliente=Luis Perez servicio=Asesoria en Arquitectura duracion=2 estado=pendiente costo=0.00
+2026-04-16 14:44:02,908 | INFO | software_fj | Reserva cancelada: Reserva[RES-005] cliente=Luis Perez servicio=Asesoria en Arquitectura duracion=2 estado=cancelada costo=0.00 | motivo=Cambio de agenda del cliente
+2026-04-16 14:44:02,908 | INFO | software_fj | Simulacion finalizada. Clientes=2 | Servicios=3 | Reservas=3
+2026-04-16 16:40:04,303 | INFO | software_fj | Cliente registrado: Cliente[CLI-001] Ana Torres | correo=ana@correo.com | telefono=3001234567
+2026-04-16 16:40:04,305 | INFO | software_fj | Cliente registrado: Cliente[CLI-002] Luis Perez | correo=luis@correo.com | telefono=6012345678
+2026-04-16 16:40:04,306 | ERROR | software_fj | Registro cliente invalido | SoftwareFJError: No fue posible construir el cliente CLI-003.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 32, in registrar_cliente_seguro
+    cliente = Cliente(identificador, nombre, correo, telefono)
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\entities.py", line 32, in __init__
+    self.nombre = nombre
+    ^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\entities.py", line 43, in nombre
+    raise ClienteError("El nombre del cliente debe tener al menos 3 caracteres.")
+software_fj.exceptions.ClienteError: El nombre del cliente debe tener al menos 3 caracteres.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 64, in <lambda>
+    ("Registro cliente invalido", lambda: registrar_cliente_seguro("CLI-003", "Li", "correoinvalido", "123")),
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 34, in registrar_cliente_seguro
+    raise SoftwareFJError(
+        f"No fue posible construir el cliente {identificador}."
+    ) from error
+software_fj.exceptions.SoftwareFJError: No fue posible construir el cliente CLI-003.
+2026-04-16 16:40:04,312 | ERROR | software_fj | Registro cliente duplicado | ClienteError: Ya existe un cliente con identificador CLI-001.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 65, in <lambda>
+    ("Registro cliente duplicado", lambda: registrar_cliente_seguro("CLI-001", "Ana Repetida", "ana2@correo.com", "3009999999")),
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 38, in registrar_cliente_seguro
+    SISTEMA.registrar_cliente(cliente)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 34, in registrar_cliente
+    raise ClienteError(
+        f"Ya existe un cliente con identificador {cliente.identificador}."
+    )
+software_fj.exceptions.ClienteError: Ya existe un cliente con identificador CLI-001.
+2026-04-16 16:40:04,322 | INFO | software_fj | Servicio registrado: Servicio[SAL-01] Sala Ejecutiva | base=120000.00 | disponible | capacidad=12
+2026-04-16 16:40:04,323 | INFO | software_fj | Servicio registrado: Servicio[EQP-01] Proyector 4K | base=80000.00 | disponible | deposito=50000.00
+2026-04-16 16:40:04,324 | INFO | software_fj | Servicio registrado: Servicio[ASE-01] Asesoria en Arquitectura | base=150000.00 | disponible | nivel=senior
+2026-04-16 16:40:04,325 | ERROR | software_fj | Registro servicio invalido | ServicioError: El nombre del servicio debe ser descriptivo.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 69, in <lambda>
+    ("Registro servicio invalido", lambda: registrar_servicio_seguro(AsesoriaEspecializada("ASE-02", "IA", -10, "guru"))),
+                                                                     ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\services.py", line 134, in __init__
+    super().__init__(identificador, nombre, tarifa_base, disponible)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\services.py", line 18, in __init__
+    raise ServicioError("El nombre del servicio debe ser descriptivo.")
+software_fj.exceptions.ServicioError: El nombre del servicio debe ser descriptivo.
+2026-04-16 16:40:04,334 | INFO | software_fj | Reserva creada: Reserva[RES-001] cliente=Ana Torres servicio=Sala Ejecutiva duracion=4 estado=pendiente costo=0.00
+2026-04-16 16:40:04,336 | INFO | software_fj | Reserva procesada: Reserva[RES-001] cliente=Ana Torres servicio=Sala Ejecutiva duracion=4 estado=procesada costo=480000.00
+2026-04-16 16:40:04,337 | ERROR | software_fj | Crear reserva con cliente inexistente | ClienteError: No existe el cliente CLI-999.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 58, in buscar_cliente
+    return next(cliente for cliente in self._clientes if cliente.identificador == cliente_id)
+StopIteration
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 73, in <lambda>
+    ("Crear reserva con cliente inexistente", lambda: SISTEMA.crear_reserva("RES-002", "CLI-999", "EQP-01", 2).descripcion()),
+                                                      ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 49, in crear_reserva
+    cliente = self.buscar_cliente(cliente_id)
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 60, in buscar_cliente
+    raise ClienteError(f"No existe el cliente {cliente_id}.") from error
+software_fj.exceptions.ClienteError: No existe el cliente CLI-999.
+2026-04-16 16:40:04,340 | ERROR | software_fj | Crear reserva con duracion invalida | ValidationError: La duracion de la reserva debe ser positiva.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 74, in <lambda>
+    ("Crear reserva con duracion invalida", lambda: SISTEMA.crear_reserva("RES-003", "CLI-002", "ASE-01", -1).descripcion()),
+                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 51, in crear_reserva
+    reserva = Reserva(codigo=codigo, cliente=cliente, servicio=servicio, duracion=duracion)
+  File "<string>", line 8, in __init__
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\reservation.py", line 30, in __post_init__
+    raise ValidationError("La duracion de la reserva debe ser positiva.")
+software_fj.exceptions.ValidationError: La duracion de la reserva debe ser positiva.
+2026-04-16 16:40:04,344 | INFO | software_fj | Reserva creada: Reserva[RES-004] cliente=Luis Perez servicio=Proyector 4K duracion=3 estado=pendiente costo=0.00
+2026-04-16 16:40:04,344 | ERROR | software_fj | Crear reserva para servicio no disponible | ReservaError: No fue posible procesar la reserva RES-004.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\reservation.py", line 58, in procesar
+    self.costo_total = self.servicio.calcular_costo(self.duracion)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\services.py", line 122, in calcular_costo
+    self.validar_disponibilidad()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\services.py", line 42, in validar_disponibilidad
+    raise ServicioNoDisponibleError(
+        f"El servicio '{self.nombre}' no esta disponible actualmente."
+    )
+software_fj.exceptions.ServicioNoDisponibleError: El servicio 'Proyector 4K' no esta disponible actualmente.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 93, in crear_reserva_servicio_no_disponible
+    SISTEMA.procesar_reserva("RES-004")
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 70, in procesar_reserva
+    total = reserva.procesar()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\reservation.py", line 60, in procesar
+    raise ReservaError(
+        f"No fue posible procesar la reserva {self.codigo}."
+    ) from error
+software_fj.exceptions.ReservaError: No fue posible procesar la reserva RES-004.
+2026-04-16 16:40:04,348 | ERROR | software_fj | Cancelar reserva procesada | OperacionNoPermitidaError: No se puede cancelar una reserva ya procesada.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 76, in <lambda>
+    ("Cancelar reserva procesada", lambda: SISTEMA.cancelar_reserva("RES-001", "El cliente cambio de opinion")),
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 76, in cancelar_reserva
+    reserva.cancelar(motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\reservation.py", line 43, in cancelar
+    raise OperacionNoPermitidaError(
+        "No se puede cancelar una reserva ya procesada."
+    )
+software_fj.exceptions.OperacionNoPermitidaError: No se puede cancelar una reserva ya procesada.
+2026-04-16 16:40:04,352 | INFO | software_fj | Reserva creada: Reserva[RES-005] cliente=Luis Perez servicio=Asesoria en Arquitectura duracion=2 estado=pendiente costo=0.00
+2026-04-16 16:40:04,352 | INFO | software_fj | Reserva cancelada: Reserva[RES-005] cliente=Luis Perez servicio=Asesoria en Arquitectura duracion=2 estado=cancelada costo=0.00 | motivo=Cambio de agenda del cliente
+2026-04-16 16:40:04,354 | INFO | software_fj | Simulacion finalizada. Clientes=2 | Servicios=3 | Reservas=3
+2026-04-16 16:40:29,634 | INFO | software_fj | Cliente registrado: Cliente[CLI-001] Ana Torres | correo=ana@correo.com | telefono=3001234567
+2026-04-16 16:40:29,635 | INFO | software_fj | Cliente registrado: Cliente[CLI-002] Luis Perez | correo=luis@correo.com | telefono=6012345678
+2026-04-16 16:40:29,636 | ERROR | software_fj | Registro cliente invalido | SoftwareFJError: No fue posible construir el cliente CLI-003.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 32, in registrar_cliente_seguro
+    cliente = Cliente(identificador, nombre, correo, telefono)
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\entities.py", line 32, in __init__
+    self.nombre = nombre
+    ^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\entities.py", line 43, in nombre
+    raise ClienteError("El nombre del cliente debe tener al menos 3 caracteres.")
+software_fj.exceptions.ClienteError: El nombre del cliente debe tener al menos 3 caracteres.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 64, in <lambda>
+    ("Registro cliente invalido", lambda: registrar_cliente_seguro("CLI-003", "Li", "correoinvalido", "123")),
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 34, in registrar_cliente_seguro
+    raise SoftwareFJError(
+        f"No fue posible construir el cliente {identificador}."
+    ) from error
+software_fj.exceptions.SoftwareFJError: No fue posible construir el cliente CLI-003.
+2026-04-16 16:40:29,640 | ERROR | software_fj | Registro cliente duplicado | ClienteError: Ya existe un cliente con identificador CLI-001.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 65, in <lambda>
+    ("Registro cliente duplicado", lambda: registrar_cliente_seguro("CLI-001", "Ana Repetida", "ana2@correo.com", "3009999999")),
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 38, in registrar_cliente_seguro
+    SISTEMA.registrar_cliente(cliente)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 34, in registrar_cliente
+    raise ClienteError(
+        f"Ya existe un cliente con identificador {cliente.identificador}."
+    )
+software_fj.exceptions.ClienteError: Ya existe un cliente con identificador CLI-001.
+2026-04-16 16:40:29,642 | INFO | software_fj | Servicio registrado: Servicio[SAL-01] Sala Ejecutiva | base=120000.00 | disponible | capacidad=12
+2026-04-16 16:40:29,643 | INFO | software_fj | Servicio registrado: Servicio[EQP-01] Proyector 4K | base=80000.00 | disponible | deposito=50000.00
+2026-04-16 16:40:29,646 | INFO | software_fj | Servicio registrado: Servicio[ASE-01] Asesoria en Arquitectura | base=150000.00 | disponible | nivel=senior
+2026-04-16 16:40:29,647 | ERROR | software_fj | Registro servicio invalido | ServicioError: El nombre del servicio debe ser descriptivo.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 69, in <lambda>
+    ("Registro servicio invalido", lambda: registrar_servicio_seguro(AsesoriaEspecializada("ASE-02", "IA", -10, "guru"))),
+                                                                     ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\services.py", line 134, in __init__
+    super().__init__(identificador, nombre, tarifa_base, disponible)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\services.py", line 18, in __init__
+    raise ServicioError("El nombre del servicio debe ser descriptivo.")
+software_fj.exceptions.ServicioError: El nombre del servicio debe ser descriptivo.
+2026-04-16 16:40:29,655 | INFO | software_fj | Reserva creada: Reserva[RES-001] cliente=Ana Torres servicio=Sala Ejecutiva duracion=4 estado=pendiente costo=0.00
+2026-04-16 16:40:29,656 | INFO | software_fj | Reserva procesada: Reserva[RES-001] cliente=Ana Torres servicio=Sala Ejecutiva duracion=4 estado=procesada costo=480000.00
+2026-04-16 16:40:29,657 | ERROR | software_fj | Crear reserva con cliente inexistente | ClienteError: No existe el cliente CLI-999.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 58, in buscar_cliente
+    return next(cliente for cliente in self._clientes if cliente.identificador == cliente_id)
+StopIteration
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 73, in <lambda>
+    ("Crear reserva con cliente inexistente", lambda: SISTEMA.crear_reserva("RES-002", "CLI-999", "EQP-01", 2).descripcion()),
+                                                      ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 49, in crear_reserva
+    cliente = self.buscar_cliente(cliente_id)
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 60, in buscar_cliente
+    raise ClienteError(f"No existe el cliente {cliente_id}.") from error
+software_fj.exceptions.ClienteError: No existe el cliente CLI-999.
+2026-04-16 16:40:29,659 | ERROR | software_fj | Crear reserva con duracion invalida | ValidationError: La duracion de la reserva debe ser positiva.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 74, in <lambda>
+    ("Crear reserva con duracion invalida", lambda: SISTEMA.crear_reserva("RES-003", "CLI-002", "ASE-01", -1).descripcion()),
+                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 51, in crear_reserva
+    reserva = Reserva(codigo=codigo, cliente=cliente, servicio=servicio, duracion=duracion)
+  File "<string>", line 8, in __init__
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\reservation.py", line 30, in __post_init__
+    raise ValidationError("La duracion de la reserva debe ser positiva.")
+software_fj.exceptions.ValidationError: La duracion de la reserva debe ser positiva.
+2026-04-16 16:40:29,664 | INFO | software_fj | Reserva creada: Reserva[RES-004] cliente=Luis Perez servicio=Proyector 4K duracion=3 estado=pendiente costo=0.00
+2026-04-16 16:40:29,664 | ERROR | software_fj | Crear reserva para servicio no disponible | ReservaError: No fue posible procesar la reserva RES-004.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\reservation.py", line 58, in procesar
+    self.costo_total = self.servicio.calcular_costo(self.duracion)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\services.py", line 122, in calcular_costo
+    self.validar_disponibilidad()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\services.py", line 42, in validar_disponibilidad
+    raise ServicioNoDisponibleError(
+        f"El servicio '{self.nombre}' no esta disponible actualmente."
+    )
+software_fj.exceptions.ServicioNoDisponibleError: El servicio 'Proyector 4K' no esta disponible actualmente.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 93, in crear_reserva_servicio_no_disponible
+    SISTEMA.procesar_reserva("RES-004")
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 70, in procesar_reserva
+    total = reserva.procesar()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\reservation.py", line 60, in procesar
+    raise ReservaError(
+        f"No fue posible procesar la reserva {self.codigo}."
+    ) from error
+software_fj.exceptions.ReservaError: No fue posible procesar la reserva RES-004.
+2026-04-16 16:40:29,672 | ERROR | software_fj | Cancelar reserva procesada | OperacionNoPermitidaError: No se puede cancelar una reserva ya procesada.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 76, in <lambda>
+    ("Cancelar reserva procesada", lambda: SISTEMA.cancelar_reserva("RES-001", "El cliente cambio de opinion")),
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 76, in cancelar_reserva
+    reserva.cancelar(motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\reservation.py", line 43, in cancelar
+    raise OperacionNoPermitidaError(
+        "No se puede cancelar una reserva ya procesada."
+    )
+software_fj.exceptions.OperacionNoPermitidaError: No se puede cancelar una reserva ya procesada.
+2026-04-16 16:40:29,675 | INFO | software_fj | Reserva creada: Reserva[RES-005] cliente=Luis Perez servicio=Asesoria en Arquitectura duracion=2 estado=pendiente costo=0.00
+2026-04-16 16:40:29,675 | INFO | software_fj | Reserva cancelada: Reserva[RES-005] cliente=Luis Perez servicio=Asesoria en Arquitectura duracion=2 estado=cancelada costo=0.00 | motivo=Cambio de agenda del cliente
+2026-04-16 16:40:29,683 | INFO | software_fj | Simulacion finalizada. Clientes=2 | Servicios=3 | Reservas=3
+2026-04-16 16:40:39,032 | INFO | software_fj | Cliente registrado: Cliente[CLI-001] Ana Torres | correo=ana@correo.com | telefono=3001234567
+2026-04-16 16:40:39,033 | INFO | software_fj | Cliente registrado: Cliente[CLI-002] Luis Perez | correo=luis@correo.com | telefono=6012345678
+2026-04-16 16:40:39,034 | ERROR | software_fj | Registro cliente invalido | SoftwareFJError: No fue posible construir el cliente CLI-003.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 32, in registrar_cliente_seguro
+    cliente = Cliente(identificador, nombre, correo, telefono)
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\entities.py", line 32, in __init__
+    self.nombre = nombre
+    ^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\entities.py", line 43, in nombre
+    raise ClienteError("El nombre del cliente debe tener al menos 3 caracteres.")
+software_fj.exceptions.ClienteError: El nombre del cliente debe tener al menos 3 caracteres.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 64, in <lambda>
+    ("Registro cliente invalido", lambda: registrar_cliente_seguro("CLI-003", "Li", "correoinvalido", "123")),
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 34, in registrar_cliente_seguro
+    raise SoftwareFJError(
+        f"No fue posible construir el cliente {identificador}."
+    ) from error
+software_fj.exceptions.SoftwareFJError: No fue posible construir el cliente CLI-003.
+2026-04-16 16:40:39,036 | ERROR | software_fj | Registro cliente duplicado | ClienteError: Ya existe un cliente con identificador CLI-001.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 65, in <lambda>
+    ("Registro cliente duplicado", lambda: registrar_cliente_seguro("CLI-001", "Ana Repetida", "ana2@correo.com", "3009999999")),
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 38, in registrar_cliente_seguro
+    SISTEMA.registrar_cliente(cliente)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 34, in registrar_cliente
+    raise ClienteError(
+        f"Ya existe un cliente con identificador {cliente.identificador}."
+    )
+software_fj.exceptions.ClienteError: Ya existe un cliente con identificador CLI-001.
+2026-04-16 16:40:39,041 | INFO | software_fj | Servicio registrado: Servicio[SAL-01] Sala Ejecutiva | base=120000.00 | disponible | capacidad=12
+2026-04-16 16:40:39,044 | INFO | software_fj | Servicio registrado: Servicio[EQP-01] Proyector 4K | base=80000.00 | disponible | deposito=50000.00
+2026-04-16 16:40:39,047 | INFO | software_fj | Servicio registrado: Servicio[ASE-01] Asesoria en Arquitectura | base=150000.00 | disponible | nivel=senior
+2026-04-16 16:40:39,049 | ERROR | software_fj | Registro servicio invalido | ServicioError: El nombre del servicio debe ser descriptivo.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 69, in <lambda>
+    ("Registro servicio invalido", lambda: registrar_servicio_seguro(AsesoriaEspecializada("ASE-02", "IA", -10, "guru"))),
+                                                                     ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\services.py", line 134, in __init__
+    super().__init__(identificador, nombre, tarifa_base, disponible)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\services.py", line 18, in __init__
+    raise ServicioError("El nombre del servicio debe ser descriptivo.")
+software_fj.exceptions.ServicioError: El nombre del servicio debe ser descriptivo.
+2026-04-16 16:40:39,052 | INFO | software_fj | Reserva creada: Reserva[RES-001] cliente=Ana Torres servicio=Sala Ejecutiva duracion=4 estado=pendiente costo=0.00
+2026-04-16 16:40:39,055 | INFO | software_fj | Reserva procesada: Reserva[RES-001] cliente=Ana Torres servicio=Sala Ejecutiva duracion=4 estado=procesada costo=480000.00
+2026-04-16 16:40:39,056 | ERROR | software_fj | Crear reserva con cliente inexistente | ClienteError: No existe el cliente CLI-999.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 58, in buscar_cliente
+    return next(cliente for cliente in self._clientes if cliente.identificador == cliente_id)
+StopIteration
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 73, in <lambda>
+    ("Crear reserva con cliente inexistente", lambda: SISTEMA.crear_reserva("RES-002", "CLI-999", "EQP-01", 2).descripcion()),
+                                                      ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 49, in crear_reserva
+    cliente = self.buscar_cliente(cliente_id)
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 60, in buscar_cliente
+    raise ClienteError(f"No existe el cliente {cliente_id}.") from error
+software_fj.exceptions.ClienteError: No existe el cliente CLI-999.
+2026-04-16 16:40:39,061 | ERROR | software_fj | Crear reserva con duracion invalida | ValidationError: La duracion de la reserva debe ser positiva.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 74, in <lambda>
+    ("Crear reserva con duracion invalida", lambda: SISTEMA.crear_reserva("RES-003", "CLI-002", "ASE-01", -1).descripcion()),
+                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 51, in crear_reserva
+    reserva = Reserva(codigo=codigo, cliente=cliente, servicio=servicio, duracion=duracion)
+  File "<string>", line 8, in __init__
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\reservation.py", line 30, in __post_init__
+    raise ValidationError("La duracion de la reserva debe ser positiva.")
+software_fj.exceptions.ValidationError: La duracion de la reserva debe ser positiva.
+2026-04-16 16:40:39,064 | INFO | software_fj | Reserva creada: Reserva[RES-004] cliente=Luis Perez servicio=Proyector 4K duracion=3 estado=pendiente costo=0.00
+2026-04-16 16:40:39,064 | ERROR | software_fj | Crear reserva para servicio no disponible | ReservaError: No fue posible procesar la reserva RES-004.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\reservation.py", line 58, in procesar
+    self.costo_total = self.servicio.calcular_costo(self.duracion)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\services.py", line 122, in calcular_costo
+    self.validar_disponibilidad()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\services.py", line 42, in validar_disponibilidad
+    raise ServicioNoDisponibleError(
+        f"El servicio '{self.nombre}' no esta disponible actualmente."
+    )
+software_fj.exceptions.ServicioNoDisponibleError: El servicio 'Proyector 4K' no esta disponible actualmente.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 93, in crear_reserva_servicio_no_disponible
+    SISTEMA.procesar_reserva("RES-004")
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 70, in procesar_reserva
+    total = reserva.procesar()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\reservation.py", line 60, in procesar
+    raise ReservaError(
+        f"No fue posible procesar la reserva {self.codigo}."
+    ) from error
+software_fj.exceptions.ReservaError: No fue posible procesar la reserva RES-004.
+2026-04-16 16:40:39,069 | ERROR | software_fj | Cancelar reserva procesada | OperacionNoPermitidaError: No se puede cancelar una reserva ya procesada.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 76, in <lambda>
+    ("Cancelar reserva procesada", lambda: SISTEMA.cancelar_reserva("RES-001", "El cliente cambio de opinion")),
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 76, in cancelar_reserva
+    reserva.cancelar(motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\reservation.py", line 43, in cancelar
+    raise OperacionNoPermitidaError(
+        "No se puede cancelar una reserva ya procesada."
+    )
+software_fj.exceptions.OperacionNoPermitidaError: No se puede cancelar una reserva ya procesada.
+2026-04-16 16:40:39,071 | INFO | software_fj | Reserva creada: Reserva[RES-005] cliente=Luis Perez servicio=Asesoria en Arquitectura duracion=2 estado=pendiente costo=0.00
+2026-04-16 16:40:39,072 | INFO | software_fj | Reserva cancelada: Reserva[RES-005] cliente=Luis Perez servicio=Asesoria en Arquitectura duracion=2 estado=cancelada costo=0.00 | motivo=Cambio de agenda del cliente
+2026-04-16 16:40:39,074 | INFO | software_fj | Simulacion finalizada. Clientes=2 | Servicios=3 | Reservas=3
+2026-04-17 20:48:58,163 | INFO | software_fj | Cliente registrado: Cliente[CLI-001] Ana Torres | correo=ana@correo.com | telefono=3001234567
+2026-04-17 20:48:58,165 | INFO | software_fj | Cliente registrado: Cliente[CLI-002] Luis Perez | correo=luis@correo.com | telefono=6012345678
+2026-04-17 20:48:58,165 | ERROR | software_fj | Registro cliente invalido | SoftwareFJError: No fue posible construir el cliente CLI-003.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 32, in registrar_cliente_seguro
+    cliente = Cliente(identificador, nombre, correo, telefono)
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\entities.py", line 32, in __init__
+    self.nombre = nombre
+    ^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\entities.py", line 43, in nombre
+    raise ClienteError("El nombre del cliente debe tener al menos 3 caracteres.")
+software_fj.exceptions.ClienteError: El nombre del cliente debe tener al menos 3 caracteres.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 64, in <lambda>
+    ("Registro cliente invalido", lambda: registrar_cliente_seguro("CLI-003", "Li", "correoinvalido", "123")),
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 34, in registrar_cliente_seguro
+    raise SoftwareFJError(
+        f"No fue posible construir el cliente {identificador}."
+    ) from error
+software_fj.exceptions.SoftwareFJError: No fue posible construir el cliente CLI-003.
+2026-04-17 20:48:58,171 | ERROR | software_fj | Registro cliente duplicado | ClienteError: Ya existe un cliente con identificador CLI-001.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 65, in <lambda>
+    ("Registro cliente duplicado", lambda: registrar_cliente_seguro("CLI-001", "Ana Repetida", "ana2@correo.com", "3009999999")),
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 38, in registrar_cliente_seguro
+    SISTEMA.registrar_cliente(cliente)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 34, in registrar_cliente
+    raise ClienteError(
+        f"Ya existe un cliente con identificador {cliente.identificador}."
+    )
+software_fj.exceptions.ClienteError: Ya existe un cliente con identificador CLI-001.
+2026-04-17 20:48:58,174 | INFO | software_fj | Servicio registrado: Servicio[SAL-01] Sala Ejecutiva | base=120000.00 | disponible | capacidad=12
+2026-04-17 20:48:58,175 | INFO | software_fj | Servicio registrado: Servicio[EQP-01] Proyector 4K | base=80000.00 | disponible | deposito=50000.00
+2026-04-17 20:48:58,176 | INFO | software_fj | Servicio registrado: Servicio[ASE-01] Asesoria en Arquitectura | base=150000.00 | disponible | nivel=senior
+2026-04-17 20:48:58,180 | ERROR | software_fj | Registro servicio invalido | ServicioError: El nombre del servicio debe ser descriptivo.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 69, in <lambda>
+    ("Registro servicio invalido", lambda: registrar_servicio_seguro(AsesoriaEspecializada("ASE-02", "IA", -10, "guru"))),
+                                                                     ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\services.py", line 134, in __init__
+    super().__init__(identificador, nombre, tarifa_base, disponible)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\services.py", line 18, in __init__
+    raise ServicioError("El nombre del servicio debe ser descriptivo.")
+software_fj.exceptions.ServicioError: El nombre del servicio debe ser descriptivo.
+2026-04-17 20:48:58,193 | INFO | software_fj | Reserva creada: Reserva[RES-001] cliente=Ana Torres servicio=Sala Ejecutiva duracion=4 estado=pendiente costo=0.00
+2026-04-17 20:48:58,197 | INFO | software_fj | Reserva procesada: Reserva[RES-001] cliente=Ana Torres servicio=Sala Ejecutiva duracion=4 estado=procesada costo=480000.00
+2026-04-17 20:48:58,202 | ERROR | software_fj | Crear reserva con cliente inexistente | ClienteError: No existe el cliente CLI-999.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 58, in buscar_cliente
+    return next(cliente for cliente in self._clientes if cliente.identificador == cliente_id)
+StopIteration
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 73, in <lambda>
+    ("Crear reserva con cliente inexistente", lambda: SISTEMA.crear_reserva("RES-002", "CLI-999", "EQP-01", 2).descripcion()),
+                                                      ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 49, in crear_reserva
+    cliente = self.buscar_cliente(cliente_id)
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 60, in buscar_cliente
+    raise ClienteError(f"No existe el cliente {cliente_id}.") from error
+software_fj.exceptions.ClienteError: No existe el cliente CLI-999.
+2026-04-17 20:48:58,205 | ERROR | software_fj | Crear reserva con duracion invalida | ValidationError: La duracion de la reserva debe ser positiva.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 74, in <lambda>
+    ("Crear reserva con duracion invalida", lambda: SISTEMA.crear_reserva("RES-003", "CLI-002", "ASE-01", -1).descripcion()),
+                                                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 51, in crear_reserva
+    reserva = Reserva(codigo=codigo, cliente=cliente, servicio=servicio, duracion=duracion)
+  File "<string>", line 8, in __init__
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\reservation.py", line 30, in __post_init__
+    raise ValidationError("La duracion de la reserva debe ser positiva.")
+software_fj.exceptions.ValidationError: La duracion de la reserva debe ser positiva.
+2026-04-17 20:48:58,209 | INFO | software_fj | Reserva creada: Reserva[RES-004] cliente=Luis Perez servicio=Proyector 4K duracion=3 estado=pendiente costo=0.00
+2026-04-17 20:48:58,209 | ERROR | software_fj | Crear reserva para servicio no disponible | ReservaError: No fue posible procesar la reserva RES-004.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\reservation.py", line 58, in procesar
+    self.costo_total = self.servicio.calcular_costo(self.duracion)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\services.py", line 122, in calcular_costo
+    self.validar_disponibilidad()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\services.py", line 42, in validar_disponibilidad
+    raise ServicioNoDisponibleError(
+        f"El servicio '{self.nombre}' no esta disponible actualmente."
+    )
+software_fj.exceptions.ServicioNoDisponibleError: El servicio 'Proyector 4K' no esta disponible actualmente.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 93, in crear_reserva_servicio_no_disponible
+    SISTEMA.procesar_reserva("RES-004")
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 70, in procesar_reserva
+    total = reserva.procesar()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\reservation.py", line 60, in procesar
+    raise ReservaError(
+        f"No fue posible procesar la reserva {self.codigo}."
+    ) from error
+software_fj.exceptions.ReservaError: No fue posible procesar la reserva RES-004.
+2026-04-17 20:48:58,219 | ERROR | software_fj | Cancelar reserva procesada | OperacionNoPermitidaError: No se puede cancelar una reserva ya procesada.
+Traceback (most recent call last):
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 15, in ejecutar_operacion
+    resultado = accion()
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\main.py", line 76, in <lambda>
+    ("Cancelar reserva procesada", lambda: SISTEMA.cancelar_reserva("RES-001", "El cliente cambio de opinion")),
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\manager.py", line 76, in cancelar_reserva
+    reserva.cancelar(motivo)
+    ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "c:\Users\JhonZapata\Desktop\UNAD\CURSOS\CURSOS TERCER SEMESTRE\PROGRAMACION\fase_4\fase4_software_fj\software_fj\reservation.py", line 43, in cancelar
+    raise OperacionNoPermitidaError(
+        "No se puede cancelar una reserva ya procesada."
+    )
+software_fj.exceptions.OperacionNoPermitidaError: No se puede cancelar una reserva ya procesada.
+2026-04-17 20:48:58,223 | INFO | software_fj | Reserva creada: Reserva[RES-005] cliente=Luis Perez servicio=Asesoria en Arquitectura duracion=2 estado=pendiente costo=0.00
+2026-04-17 20:48:58,223 | INFO | software_fj | Reserva cancelada: Reserva[RES-005] cliente=Luis Perez servicio=Asesoria en Arquitectura duracion=2 estado=cancelada costo=0.00 | motivo=Cambio de agenda del cliente
+2026-04-17 20:48:58,225 | INFO | software_fj | Simulacion finalizada. Clientes=2 | Servicios=3 | Reservas=3
